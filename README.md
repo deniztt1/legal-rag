@@ -24,6 +24,7 @@ Covered laws: Anayasa, TMK, TBK, TCK, CMK, HMK, İYUK (from mevzuat.gov.tr).
 | `answer/pipeline.py` | Search → LLM answer → citation check → retry/refuse |
 | `answer/citation_checker.py` | Code check: only given sources cited, every sentence cited |
 | `ask.py` | Ask from the terminal |
+| `api/app.py` | HTTP API: `/ask`, `/search`, `/health` |
 | `evals/run_retrieval.py`, `evals/run_answers.py` | The evals |
 | `evals/public/` | Eval questions anyone can rerun |
 | `evals/private/` | Exam questions (copyrighted): git-ignored, never committed |
@@ -46,6 +47,22 @@ copy .env.example .env          (then fill in DATABASE_URL)
 ```
 .venv\Scripts\python ask.py "Kiracı ev sahibine en fazla kaç aylık depozito verebilir?"
 ```
+
+## Run the API
+
+```
+.venv\Scripts\uvicorn api.app:app --port 8000
+```
+
+Then open http://localhost:8000/docs to try it in the browser.
+
+| Endpoint | What it does | Cost |
+|---|---|---|
+| `GET /health` | Database reachable, which embedding model | free |
+| `POST /search` `{"question": "...", "k": 5}` | Maddeler only, no LLM | free |
+| `POST /ask` `{"question": "..."}` | Full answer with checked citations | ~$0.004 |
+
+A refusal is a normal `200` answer with `"refused": true`; `502` means the LLM API failed.
 
 ## Run the evals
 

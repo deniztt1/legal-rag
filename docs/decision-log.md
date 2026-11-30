@@ -305,3 +305,32 @@ and partial re-embeds stop with a clear error on a mismatch.
 a lowercase word no longer ends a sentence; 2 tests added (42 pass).
 **End to end with v1 + fix:** 30/31 cite the expected madde, 4/4 refusals,
 retries 2 → 1, checker refusals 0, $0.004/question. Only miss: iyuk-01.
+
+## 2026-11-29: HTTP API (FastAPI)
+
+`api/app.py`: `/health`, `/search` (no LLM, free), `/ask` (full pipeline).
+Same `answer/pipeline.py` as `ask.py`: the API is a thin layer, no logic of its own.
+- **Connection pool** (psycopg-pool, max 4) with a check before each use:
+  Neon closes idle connections (seen in the long eval runs), the pool replaces
+  dead ones instead of failing the request.
+- **Model loaded at startup** + embedding-model guard at startup: a wrong
+  EMBED_MODEL stops the server instead of giving bad results quietly.
+- **Refusal = 200** with `refused: true` (the assistant working as designed);
+  LLM API errors = 502; input limits (3–1000 chars, k ≤ 20) = 422.
+- **Plain `def` endpoints**: embedding + LLM calls block; FastAPI runs them in
+  threads.
+- No login / rate limit yet: local + portfolio only. Needed before any public
+  hosting (cost per /ask call). Decide at Hukuki Zeka integration.
+Tests: `tests/test_api.py` (7, fakes for DB/model/LLM). Checked against the
+real DB + OpenAI: TBK 342 for the depozito question, 1 LLM call, 3 s.
+Note: curl in Git Bash on Windows mangles Turkish letters in the request
+(ş → s); not an API bug. Test with /docs or Python.
+
+## 2026-11-29: GitHub (private) + CI
+
+Repo: private GitHub repo `legal-rag`. CI = `.github/workflows/tests.yml`:
+unit tests on every push (CPU torch, no secrets). The planned "small eval in
+CI" is NOT possible yet: evals need the fine-tuned model (licensed training
+data → never uploaded), Neon and OpenAI keys. Evals stay local; their results
+are committed in `evals/results/`. Revisit if the model gets hosted somewhere
+private (Hukuki Zeka integration).

@@ -1,0 +1,30 @@
+# Runs the unit tests on GitHub's machines on every push and pull request.
+# No secrets, no database, no LLM: the tests use fakes for those (see tests/).
+# The real evals need the private fine-tuned model + Neon + OpenAI, so they
+# stay local (evals/*.py); results are committed in evals/results/.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      # CPU-only torch: the GPU build is ~3 GB and the tests never run the model
+      - name: Install packages
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
