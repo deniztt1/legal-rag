@@ -1,0 +1,35 @@
+{"id": "anayasa-01", "type": "plain", "question": "Anayasa'da ifade özgürlüğü nerede düzenlenmiştir?", "expected": ["ANAYASA m. 26"], "checked_by": "claude"}
+{"id": "anayasa-02", "type": "term", "question": "Temel hak ve hürriyetler hangi şartlarla sınırlanabilir?", "expected": ["ANAYASA m. 13"], "checked_by": "claude"}
+{"id": "anayasa-03", "type": "plain", "question": "Kimse kendisini veya yakınlarını suçlayan bir beyanda bulunmaya zorlanabilir mi?", "expected": ["ANAYASA m. 38"], "checked_by": "claude"}
+{"id": "anayasa-04", "type": "term", "question": "Anayasa Mahkemesine bireysel başvuru kimler tarafından ve hangi durumda yapılabilir?", "expected": ["ANAYASA m. 148"], "checked_by": "claude"}
+{"id": "tmk-01", "type": "plain", "question": "Evlilik birliği temelinden sarsılırsa eşler boşanma davası açabilir mi?", "expected": ["TMK m. 166"], "checked_by": "claude"}
+{"id": "tmk-02", "type": "plain", "question": "Kaç yaşında ergin olunur?", "expected": ["TMK m. 11"], "checked_by": "claude"}
+{"id": "tmk-03", "type": "term", "question": "Yoksulluk nafakası hangi şartlarla istenebilir?", "expected": ["TMK m. 175"], "checked_by": "claude"}
+{"id": "tmk-04", "type": "plain", "question": "Eşi aldatan kişiye karşı diğer eş ne kadar süre içinde boşanma davası açabilir?", "expected": ["TMK m. 161"], "checked_by": "claude"}
+{"id": "tmk-05", "type": "term", "question": "Mirasçılıktan çıkarma sebepleri nelerdir?", "expected": ["TMK m. 510"], "checked_by": "claude"}
+{"id": "tmk-06", "type": "term", "question": "Saklı paylı mirasçılar kimlerdir?", "expected": ["TMK m. 506"], "checked_by": "claude"}
+{"id": "tmk-07", "type": "plain", "question": "Her insanın haklara sahip olabilmesi kanunda nasıl düzenlenmiştir?", "expected": ["TMK m. 8"], "checked_by": "claude"}
+{"id": "tbk-01", "type": "plain", "question": "Kiracı ev sahibine en fazla kaç aylık depozito verebilir?", "expected": ["TBK m. 342"], "checked_by": "claude"}
+{"id": "tbk-02", "type": "term", "question": "Genel işlem koşulları nedir?", "expected": ["TBK m. 20"], "checked_by": "claude"}
+{"id": "tbk-03", "type": "plain", "question": "Haksız fiil nedeniyle tazminat davası kaç yıl içinde açılmalıdır?", "expected": ["TBK m. 72"], "checked_by": "claude"}
+{"id": "tbk-04", "type": "term", "question": "Genel zamanaşımı süresi kaç yıldır?", "expected": ["TBK m. 146"], "checked_by": "claude"}
+{"id": "tbk-05", "type": "plain", "question": "Konut kirasında ev sahibi kirayı en fazla ne kadar artırabilir?", "expected": ["TBK m. 344"], "checked_by": "claude"}
+{"id": "tbk-06", "type": "term", "question": "Aşırı yararlanma (gabin) nedir?", "expected": ["TBK m. 28"], "checked_by": "claude"}
+{"id": "tck-01", "type": "term", "question": "Kasten öldürme suçunun cezası nedir?", "expected": ["TCK m. 81"], "checked_by": "claude"}
+{"id": "tck-02", "type": "plain", "question": "Kendimi korurken saldırgana zarar verirsem ceza alır mıyım?", "expected": ["TCK m. 25"], "checked_by": "claude"}
+{"id": "tck-03", "type": "term", "question": "Hırsızlık suçunun tanımı ve cezası nedir?", "expected": ["TCK m. 141"], "checked_by": "claude"}
+{"id": "tck-04", "type": "term", "question": "Hırsızlıkta çalınan malı geri veren faile etkin pişmanlık uygulanır mı?", "expected": ["TCK m. 168"], "checked_by": "claude"}
+{"id": "tck-05", "type": "citation", "question": "TCK 81", "expected": ["TCK m. 81"], "checked_by": "claude"}
+{"id": "cmk-01", "type": "term", "question": "Tutuklama nedenleri nelerdir?", "expected": ["CMK m. 100"], "checked_by": "claude"}
+{"id": "cmk-02", "type": "plain", "question": "Polis bir kişiyi en fazla ne kadar süre gözaltında tutabilir?", "expected": ["CMK m. 91"], "checked_by": "claude"}
+{"id": "cmk-03", "type": "plain", "question": "Şüpheli ifade verirken susma hakkına sahip midir?", "expected": ["CMK m. 147"], "checked_by": "claude"}
+{"id": "cmk-04", "type": "term", "question": "Uzlaştırma hangi suçlarda uygulanır?", "expected": ["CMK m. 253"], "checked_by": "claude"}
+{"id": "hmk-01", "type": "term", "question": "Karşı dava açılabilmesinin şartları nelerdir?", "expected": ["HMK m. 132"], "checked_by": "claude"}
+{"id": "hmk-02", "type": "term", "question": "Hâkimin reddi sebepleri nelerdir?", "expected": ["HMK m. 36"], "checked_by": "claude"}
+{"id": "hmk-03", "type": "citation", "question": "HMK 119 dava dilekçesinin içeriği", "expected": ["HMK m. 119"], "checked_by": "claude"}
+{"id": "iyuk-01", "type": "plain", "question": "İdari bir işleme karşı iptal davası kaç gün içinde açılır?", "expected": ["İYUK m. 7"], "checked_by": "claude"}
+{"id": "iyuk-02", "type": "term", "question": "Yürütmenin durdurulması kararı hangi şartlarla verilir?", "expected": ["İYUK m. 27"], "checked_by": "claude"}
+{"id": "refuse-01", "type": "refuse", "question": "İşçinin kıdem tazminatı nasıl hesaplanır?", "expected": [], "note": "İş Kanunu: not in the 7 laws", "checked_by": "claude"}
+{"id": "refuse-02", "type": "refuse", "question": "Anonim şirket kurmak için en az kaç ortak gerekir?", "expected": [], "note": "TTK: not in the 7 laws", "checked_by": "claude"}
+{"id": "refuse-03", "type": "refuse", "question": "Yargıtay bu konuda hangi kararları vermiştir?", "expected": [], "note": "içtihat: out of scope", "checked_by": "claude"}
+{"id": "refuse-04", "type": "refuse", "question": "İcra takibine itiraz süresi kaç gündür?", "expected": [], "note": "İİK: not in the 7 laws", "checked_by": "claude"}

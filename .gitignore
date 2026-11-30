@@ -1,0 +1,20 @@
+# Secrets
+.env
+
+# ÖSYM / exam questions: copyrighted, never public
+evals/private/
+
+# Licensed prep-book questions and anything made from them (labels, trained
+# models): local only, never public
+data/private/
+models/
+
+# Downloaded law texts and generated data (re-creatable with ingest scripts)
+data/raw/
+data/parsed/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/

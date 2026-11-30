@@ -1,0 +1,307 @@
+# Decision log
+
+Each decision: what we chose, what else we considered, and why.
+
+## 2026-11-28: Separate project
+Fully separate from the Hukuki Zeka (HMGS) app: own repo, database and keys.
+**Why:** different product and purpose; avoids mixing data or credentials.
+
+## 2026-11-28: One chunk per madde
+Alternatives: fixed-size chunks (e.g. 500 tokens), paragraph (fıkra) chunks.
+**Why:** a madde is the unit lawyers cite, so every retrieved chunk maps to
+exactly one citation. Very long maddeler may be revisited later.
+
+## 2026-11-28: Exam questions stay private
+ÖSYM questions are copyrighted. They live in `evals/private/` (git-ignored) or
+a separate private repo; only aggregate scores are published.
+Public evals are written for this project and verified by hand.
+
+## 2026-11-28: Embedding size 1024
+Both candidate models (bge-m3, multilingual-e5-large) output 1024 dims, so the
+schema does not decide the model yet. **Open:** which model (to be decided by eval).
+
+## 2026-11-28: Source format = mevzuat.gov.tr HTML
+The law page (Word-exported HTML) is converted to text, one line per paragraph
+(`ingest/html_to_text.py`). The PDF was also available but loses structure.
+Parsing stops at the appendices mevzuat adds after the law ("…KANUNA
+İŞLENEMEYEN HÜKÜMLER", amendment-date table): they are other laws' provisions.
+Footnote markers like `[50]` are removed.
+**Check on TMK:** 1030 madde + Geçici 1 = 1031, none missing or duplicated.
+
+## 2026-11-28: Database = Neon
+Alternative: Supabase. **Why:** plain Postgres + pgvector is all we need, and a
+different provider keeps this project clearly apart from Hukuki Zeka.
+
+## 2026-11-28: All 7 laws loaded (3119 madde)
+| Law | Maddeler | of which Geçici/Ek/"A" | Mülga |
+|---|---|---|---|
+| Anayasa | 198 | 21 | 25 |
+| TMK | 1031 | 1 | 11 |
+| TBK | 651 | 2 | 0 |
+| TCK | 349 | 4 | 3 |
+| CMK | 349 | 14 | 1 |
+| HMK | 459 | 7 | 1 |
+| İYUK | 82 | 17 | 2 |
+Check per law: no gaps in plain numbers 1..last, no duplicates.
+
+Every law on mevzuat.gov.tr is formatted a little differently. Rules the
+parser needed, each covered by a test in `tests/test_parse_law.py`:
+- Madde line typos: `MADDE 61. -` (dot), `MADDE 428 İşyerinin` (no dash),
+  invisible soft hyphens. HMK uses `<pre>` instead of `<p>`.
+- Headings may end with ":" (İYUK, Anayasa) and may be long (TCK m. 191).
+- `(…)` between a heading and its madde = removed text; skipped (Anayasa m. 98).
+- Section names: the line right under "İKİNCİ BÖLÜM" is the section's name,
+  ALL-CAPS (TMK) or Title Case (TBK, TCK, CMK, HMK). Only one line, unless it
+  clearly continues (ends with "ve", ","). The lines after it are madde headings.
+- Footnotes `[50]` and `değiştirilir.10` are removed from each line *before*
+  any other check (otherwise a sentence ending in a footnote looks like a heading).
+- `str.capitalize()` breaks Turkish İ ("GEÇİCİ" → "Geçi̇ci̇"), so it's mapped by hand.
+
+**Known keyword-search misses** (motivation for vector search, to be measured):
+"ifade özgürlüğü" finds nothing (Anayasa m. 26 says "hürriyeti");
+"iptal davası açma süresi" misses İYUK m. 7; "kasten öldürme" ranks TCK m. 81 below m. 77.
+
+## 2026-11-28: Embeddings = bge-m3, on the local GPU
+Alternatives: multilingual-e5-large; an embedding API. **Why:** strong on
+Turkish, handles long maddeler; running locally is free and is required for
+fine-tuning later. RTX 4060 (8 GB), fp16: all 3119 maddeler in 61 s.
+- The model reads `"<LAW> m. <no> – <heading>\n<text>"`, so law names and
+  headings count for meaning too. Vectors are normalized; search = cosine.
+- `embed.py` only fills missing embeddings. `load_db.py` clears an embedding
+  when its text **or heading** changes, so law updates re-embed only what changed.
+- Mülga maddeler are excluded from search results.
+
+**First comparison (by hand, not yet an eval):**
+| Question | Keyword top result | Vector top result |
+|---|---|---|
+| ifade özgürlüğü | nothing | Anayasa m. 26 ✓ |
+| kasten öldürme | TCK m. 77 | TCK m. 81 ✓ |
+| kiracı depozitoyu ne zaman geri alır | nothing | TBK m. 342 ✓ |
+| iptal davası açma süresi | Anayasa m. 151 | Anayasa m. 151 (İYUK m. 7 4th) |
+| nafaka | TMK m. 330 ✓ | TMK m. 365 |
+| TCK 81 | nothing | TCK m. 81, by 0.002 (luck) |
+Lessons: vectors win on synonyms and plain-language questions; keywords win
+on exact legal terms; neither handles citations like "TCK 81" → direct
+citation lookup + hybrid search next. Real numbers come from the eval set.
+
+## 2026-11-28: First retrieval eval (35 questions, drafted by Claude, NOT yet verified)
+31 with an expected madde (13 plain-language, 16 legal-term, 2 citation) + 4
+that should be refused (İş Kanunu, TTK, İİK, içtihat). `evals/run_retrieval.py`.
+
+| Method | hit@1 | hit@5 | MRR |
+|---|---|---|---|
+| Keyword (OR) | 26% | 58% | 0.38 |
+| Vector (bge-m3) | 68% | 94% | 0.79 |
+
+- Keyword search first used AND (every word must match): 3% hit@5, because
+  question words like "nelerdir" are never in a madde. Switched to OR + ts_rank.
+- Keyword still beats vector on some (anayasa-03: rank 1 vs 5) → hybrid.
+- Both miss İYUK m. 7 (iyuk-01) → failure analysis.
+- **Refusal cannot be a score threshold:** out-of-scope questions get vector
+  scores 0.47–0.68, a correct citation hit ("TCK 81") only 0.41. The answer
+  step (LLM + citation checker) must decide whether the sources support an answer.
+
+## 2026-11-28: Eval questions checked by Claude, not yet by a person
+The user could not review all 35. Claude checked each expected madde against
+its full text (the rule the question asks about is in that madde) and the 4
+refusal questions against the scope. Marked `"checked_by": "claude"`; change to
+`"human"` for any question a person confirms. State this honestly when reporting.
+
+## 2026-11-28: Main search = vector + citation lookup (hybrid measured, not used)
+Reciprocal Rank Fusion: score = Σ weight / (60 + rank). Weight sweep for keyword:
+| keyword weight | hit@1 | hit@5 | MRR |
+|---|---|---|---|
+| 1.0 | 45% | 77% | 0.61 |
+| 0.5 | 58% | 84% | 0.69 |
+| 0.2 | 65% | 90% | 0.73 |
+| 0.0 (vector only) | 68% | 94% | 0.79 |
+Keyword search only pulls good vector results down on this set, so
+`KEYWORD_WEIGHT = 0`. Caveat: 31 questions is small and the weight was chosen
+on the same set it was measured on; re-measure on a larger / held-out set.
+Citation lookup ("TCK 81", "Medeni Kanun 166. madde") puts the named madde
+first: vector search found TCK m. 81 for "TCK 81" only by a 0.002 margin.
+
+**Failure analysis, iyuk-01** ("iptal davası kaç gün içinde açılır" → İYUK m. 7,
+rank 11): the question's words ("kaç gün") differ from the law's ("dava açma
+süresi … altmış gün"), and İYUK m. 10/11/13 are about time limits too. With
+the legal term in the question it ranks 1st. Candidate fixes: reranker over
+the top 20, or let the LLM rewrite the question into legal terms first.
+
+## 2026-11-28: Answer step = OpenAI gpt-6.1-terra, strict citations, checker, 1 retry
+Alternatives: Claude (Anthropic); cheaper gpt-6-luna; stronger gpt-6.1-sol.
+**Why:** user already has an OpenAI account; Terra is mid-priced. The provider
+is one setting (`LLM_PROVIDER`, `LLM_MODEL`), so others can be compared later.
+- Structured output (JSON schema, strict): `{answerable, answer, reason}`.
+- Every sentence must end with `[LAW m. NO]`, using only the given source ids.
+- `answer/citation_checker.py` (plain code): every citation must be one of the
+  8 sources; every sentence must have a citation. On failure the problems go
+  back to the model once; if it still fails, the user gets a refusal.
+  **Why refuse:** in law, a wrong citation is worse than no answer.
+- Known gap: the checker proves a cited madde was *given*, not that it *says*
+  what the sentence claims → faithfulness eval is a next step.
+
+**First answer eval (35 questions, gpt-6.1-terra):**
+| Metric | Result |
+|---|---|
+| Cites the expected madde | 30/31 (97%) |
+| Correctly refuses out-of-scope | 4/4 (100%) |
+| Invented citations shown to user | 0 |
+| Retried after checker feedback | 2/35, both fixed |
+| Tokens per question | ~3,000 in / ~190 out |
+| Cost | $0.14 for 35 → ~$0.004 per question |
+| Time | 3.3 s per question |
+The miss is iyuk-01 again: İYUK m. 7 not in the sources, and the model
+refused instead of guessing (the intended behaviour).
+Private-set results are written to `evals/private/results/` (git-ignored).
+
+## 2026-11-29: Faithfulness eval = LLM-as-judge per claim, checked with planted errors
+Alternatives: NLI model (Turkish NLI models are weak on legal text); word
+overlap (misses paraphrase, passes copied-but-wrong claims); human-only
+(the real ground truth, but too slow for every run).
+**Why judge:** it reads paraphrases like a person would, costs ~$0.003 per
+answer, and runs on every eval. It is an eval only, not part of the live
+pipeline yet (it would double cost and time per question).
+- `split_claims()` pairs each piece of text with the citations after it.
+- The judge sees only the cited maddeler's full text, and must not use its own
+  legal knowledge: true-but-not-in-the-madde counts as not supported.
+- **Is the judge trustworthy?** Each answer's first claim is re-sent with the
+  wrong madde (lowest-ranked unused source). The judge must reject it.
+
+**First run (gpt-6.1-terra judging gpt-6.1-terra, 30 answers, 87 claims):**
+| Metric | Result |
+|---|---|
+| Claims supported | 85/87 (98%) |
+| Partial | 2 (tck-04: drops "hüküm verilmeden önce"; cmk-01: "var sayılabilir" stated as certain) |
+| Unsupported | 0 |
+| Answers with every claim supported | 28/30 (93%) |
+| Planted errors caught | 30/30 (29 unsupported, 1 partial: HMK question given CMK m. 25, the criminal twin of the rule) |
+| Cost | $0.08, 132 s |
+Both partials look correct on reading the maddeler: the judge finds real
+nuance, not noise. **Caveats:** same model judges its own answers (possible
+leniency → re-run with a different JUDGE_MODEL); planted errors are easy
+(unrelated madde), so 30/30 is an upper bound; human spot-check
+(evals/results/faithfulness_review.md) not done yet.
+
+## 2026-11-29: Fine-tuning data = labelled prep-book questions (private), not LLM-written
+Alternatives: LLM writes ~3 questions per madde (easy, covers all 3,119,
+publishable, but questions tend to copy the law's wording); madde headings
+as queries (free, unrealistic).
+**Why (user's call):** the book questions are human-written, exam-style and
+already trusted; only the label (which madde) is missing, and a label is much
+easier to check than a whole question. Limits: covers mostly popular maddeler;
+books are licensed, so data and fine-tuned model stay local (`data/private/`,
+`models/`, git-ignored) and the model is never published.
+
+**Labelling = 3 signals, keep only when they agree** (`train/label_bank.py`):
+1. text match (code): madde sharing the most 5-word pieces with question +
+   correct option + explanation; needs >= 3 pieces and 1.5x the runner-up;
+2. LLM names law + madde from memory, **no candidates shown** (so it can't
+   copy signal 1 or our search);
+3. if only the LLM found one: the LLM reads that madde's full text and must
+   confirm it gives the correct answer ("verified").
+Kept = agreed (1+2) or verified (2+3). LLM calls cached line by line.
+| Book (text layer, no OCR) | Questions | Agreed | Verified | Kept | Maddeler |
+|---|---|---|---|---|---|
+| Hakimlik Akademisi Medeni Usul (HMK) | 240 | 149 | 39 | 188 | 125 |
+| Hakimlik Akademisi Ceza Özel (TCK) | 132 | 92 | 24 | 116 | 68 |
+| Hakimlik Akademisi İdari Yargılama (İYUK) | 190 | 73 | 40 | 113 | 40 |
+`train/build_train_set.py` drops book questions that overlap >= 30% (5-word
+pieces) with any test question: 1 dropped → **416 training pairs, 233 maddeler**.
+
+## 2026-11-29: Private ÖSYM test set (real exam questions, never for training)
+`evals/build_osym_test.py`: 342 OCR'd ÖSYM questions (HMGS 2024–2026, İYÖS
+2025, KPSS 2026) name exactly one of our 7 laws. Same 3 signals; with no
+explanation the text match finds little, so most labels are "verified".
+OCR junk (answer-key page text) stripped; no answer letter → can't verify.
+→ **223 labelled** (76 agreed, 147 verified), 119 left unlabelled.
+
+**Baseline search (MAIN = vector + citation lookup, bge-m3 untuned):**
+| Set | hit@1 | hit@5 | MRR |
+|---|---|---|---|
+| ÖSYM all (223) | 63% | 82% | 0.71 |
+| ÖSYM "agreed" (76): wording close to the law | 83% | 93% | |
+| ÖSYM "verified" (147): own wording | 52% | 76% | |
+| by law: CMK 95%, TCK 92%, TMK 88%, ANAYASA 84%, TBK 77%, HMK 71%, İYUK 67% (hit@5) | | | |
+| Book pairs HMK (149 agreed) | 64% | 85% | 0.73 |
+The agreed/verified gap is the vocabulary gap fine-tuning should close (or,
+partly, wrong "verified" labels: human check pending in
+`evals/private/osym_review.md`). Caveat: labels by the same model family that
+verifies them; agreed set is biased towards easy questions.
+
+## 2026-11-29: First fine-tune of bge-m3: ÖSYM hit@5 82% → 88%
+`train/finetune.py`: plain PyTorch loop (no Trainer: `datasets`/`accelerate`
+not installed, and one readable file is easier to explain). Contrastive loss
+(InfoNCE / multiple-negatives ranking): each question must score its own
+madde above the other 31 in the batch (16 positives + 16 hard negatives).
+Hard negative = one of the 3 highest-ranked wrong maddeler of the untuned
+model (ranks 2–10); a madde that is another batch question's answer is
+masked, not counted as wrong.
+**Fits 8 GB:** embedding table + lower 12 of 24 layers frozen (152M of 568M
+trainable), bf16 autocast, gradient checkpointing, maddeler cut to 512
+tokens for training → peak 6.3 GB, 75 s/epoch.
+Settings: lr 1e-5, warmup 10%, temperature 0.05, batch 16, 3 epochs, best
+epoch by dev MRR (15% of book pairs held out; ÖSYM never used for choices).
+| Epoch | loss | dev hit@1 | dev hit@5 | dev MRR |
+|---|---|---|---|---|
+| 0 (untuned) | | 48% | 77% | 0.61 |
+| 1 | 0.72 | 61% | 81% | 0.70 |
+| **2 (kept)** | 0.40 | 61% | 84% | **0.72** |
+| 3 | 0.27 | 60% | 84% | 0.70 (starts to overfit) |
+
+**Test (evals/compare_models.py, vector only, production settings, run once):**
+| Set | untuned hit@1 / hit@5 / MRR | fine-tuned |
+|---|---|---|
+| ÖSYM all (223) | 63% / 82% / 0.71 | **70% / 88% / 0.78** |
+| ÖSYM own wording ("verified", 147) | 52% / 76% / 0.62 | 61% / 85% / 0.71 |
+| ÖSYM law's wording ("agreed", 76) | 83% / 92% / 0.87 | 86% / 95% / 0.90 |
+| Public 35 (31 scored) | 68% / 94% / 0.79 | 71% / 90% / 0.79 |
+Per ÖSYM law (hit@5): İYUK 67→92, TBK 77→90, HMK 68→78, TCK 92→96,
+CMK 95→100, ANAYASA 84→84, TMK 88→88. TBK/CMK/ANAYASA/TMK had no training
+data, so the model learned exam-question style in general, not just the
+trained maddeler. Per question: 56 better, 20 worse, 178 same.
+**Regression:** bare citation "TCK 81" fell from rank 1 to outside top 10
+(training had only long exam questions). Harmless in MAIN, whose citation
+lookup handles such queries first, but a reason to keep that lookup.
+iyuk-01 still missed by both models.
+**Caveats:** one run, one seed; 416 pairs from 3 books; test labels not yet
+human-checked. Not yet in production: DB embeddings are still the untuned
+model's.
+
+## 2026-11-29: Fixing what got worse; v1 goes live, v2 rejected
+User: "we gotta fix the places got worse". Three things had dropped with v1
+(vector only): bare "TCK 81" (1 → not in top 10), tbk-06 (3 → 5), tmk-04 (2 → 3).
+
+**Try 1, v2 = v1 data + 591 code-made short pairs** (300 citation queries
+"TCK 81" / "Türk Ceza Kanunu 81. madde", 291 unique madde headings; no pair
+for any madde a test expects, so tests measure generalisation): short
+queries fixed (TCK 81 → 1, tbk-06 → 1) but long questions got worse:
+ÖSYM hit@5 88 → 82%, public "plain" 85 → 62%. 60% of the data was short
+pairs, so the model over-learned matching titles/numbers. **Rejected.**
+Lesson: data mix matters as much as data size.
+
+**Measure what the user sees:** `evals/compare_models.py` now also scores
+MAIN (citation lookup first, then vector). With v1 in MAIN:
+| Set | untuned (MAIN) | v1 (MAIN) |
+|---|---|---|
+| Public 31 | 68% / 94% / 0.79 | **74% / 94% / 0.82** |
+| ÖSYM 223 | 63% / 82% / 0.71 | **70% / 88% / 0.78** |
+No group is worse; "TCK 81" is handled by the citation lookup. Per question:
+56 better, 19 worse (1 fell out of the top 5: an OCR-garbled ÖSYM question;
+18 small, mostly 1 → 2). Not chased one by one: that would be tuning on the
+test. Fair fix = more training data (OCR the scanned books).
+Note: ÖSYM has now been looked at for 3 model comparisons (base, v1, v2);
+a fresh test (e.g. the next ÖSYM exam) would be the clean final check.
+
+**v1 is live:** EMBED_MODEL in .env, `ingest/embed.py --all` (31 s).
+Bug found while switching: MODEL_NAME was read at import time, before the
+scripts' load_dotenv(), so scripts silently used the default model.
+Fixed (search/embeddings.py loads .env itself) + guard: new table
+`embedding_info` records the model that made the DB vectors; vector search
+and partial re-embeds stop with a clear error on a mismatch.
+
+**Citation checker bug (old, found in the end-to-end run):** "Anayasa'nın
+26. maddesinde" was split at "26." → false "uncited sentence" → refusal
+(anayasa-01; last run it barely passed on the retry). Ordinal dot followed by
+a lowercase word no longer ends a sentence; 2 tests added (42 pass).
+**End to end with v1 + fix:** 30/31 cite the expected madde, 4/4 refusals,
+retries 2 → 1, checker refusals 0, $0.004/question. Only miss: iyuk-01.
