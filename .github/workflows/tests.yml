@@ -28,3 +28,21 @@ jobs:
 
       - name: Run tests
         run: python -m unittest discover -s tests -v
+
+  # Builds the container image and checks the API code loads inside it.
+  # A full start needs the private model + Neon + OpenAI secrets: added later.
+  docker-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build image
+        run: docker build -t legal-rag .
+
+      - name: API code loads inside the image
+        run: docker run --rm legal-rag python -c "import api.app; print('api.app imported OK')"
+
+      - name: No secrets or private files in the image
+        run: |
+          docker run --rm legal-rag sh -c 'ls -A /app; test ! -e /app/.env && test ! -e /app/models && test ! -e /app/data && test ! -e /app/evals'

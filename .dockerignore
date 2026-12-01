@@ -1,0 +1,13 @@
+# Keep secrets, private data and big files out of the image (and out of the
+# build upload). The Dockerfile copies only api/, search/, answer/ anyway;
+# this is the second lock on the door.
+.env
+.env.*
+.venv/
+.git/
+models/
+data/
+evals/
+train/
+**/__pycache__/
+*.pyc
