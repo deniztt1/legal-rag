@@ -46,3 +46,36 @@ jobs:
       - name: No secrets or private files in the image
         run: |
           docker run --rm legal-rag sh -c 'ls -A /app; test ! -e /app/.env && test ! -e /app/models && test ! -e /app/data && test ! -e /app/evals'
+
+  # Retrieval eval on the 31 public questions with the real fine-tuned model
+  # (private Hugging Face repo) and the real Neon database. No LLM, so free.
+  # Fails if MAIN hit@5 drops below 90% (it is 94% on 2026-11-30).
+  # The answer eval (needs OpenAI, ~$0.12) stays manual: evals/run_answers.py
+  retrieval-eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      EMBED_MODEL: DNZ1105/bge-m3-legal
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install packages
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      # The 2.2 GB model is downloaded once, then reused from the cache
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-bge-m3-legal-v1
+
+      - name: Retrieval eval (public set, MAIN, floor 90% hit@5)
+        run: python evals/run_retrieval.py --only MAIN --min-hit5 0.90
