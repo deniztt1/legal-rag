@@ -387,3 +387,18 @@ questions are about famous maddeler the model knows by heart, so they cannot
 show what search adds. Next: closed book on the 223 ÖSYM questions (less
 famous maddeler) and the faithfulness judge on both (with search:
 83/86 claims supported, 3 partial, 0 unsupported).
+
+**Results, same day.** Faithfulness judge on the public answers: closed book
+55/64 claims supported (86%), 7 partial, 2 unsupported, 23/31 answers fully
+supported; with search 83/86 (97%), 3 partial, 0 unsupported, 27/30. The 2
+unsupported closed-book claims: TCK 141/2 "energy is a movable thing", a
+paragraph **repealed in 2012** (6352 s. K.), stated as current law; and
+"karşı davaya karşı dava açılamaz" cited to HMK 134 (it is HMK 132/3).
+ÖSYM (223): cites the expected madde, closed book 206 (92%), with search
+202 (91%): about equal. Per question: both right 191, only closed book 15
+(search refused 10 of them; the expected madde was in the 8 sources for
+only 2 → search misses), only search 11, both wrong 6.
+**Reading:** this LLM already knows *which* article; what search adds is
+that the claims match the *current text* (faithfulness, repealed law), and
+that its failures are refusals, not confident wrong answers. Weak spot to
+work on: the ~13 ÖSYM questions where the right madde was not retrieved.
