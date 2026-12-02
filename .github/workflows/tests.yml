@@ -57,7 +57,7 @@ jobs:
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
-      EMBED_MODEL: DNZ1105/bge-m3-legal
+      EMBED_MODEL: DNZ1105/bge-m3-legal-v3
     steps:
       - uses: actions/checkout@v5
 
@@ -75,7 +75,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: hf-bge-m3-legal-v1
+          key: hf-bge-m3-legal-v3
 
       - name: Retrieval eval (public set, MAIN, floor 90% hit@5)
         run: python evals/run_retrieval.py --only MAIN --min-hit5 0.90

@@ -13,7 +13,8 @@ Output:  data/private/train_pairs.jsonl  {query, positive, source}
          data/private/train_dropped.jsonl (near-copies, with the test id they match)
 
 Usage:
-    python train/build_train_set.py
+    python train/build_train_set.py              # book pairs only (v1 / v3 recipe)
+    python train/build_train_set.py --code-made  # + 600 code-made short pairs (v2, rejected)
 """
 
 import json
@@ -95,9 +96,14 @@ def main() -> None:
                 protected |= set(t.get("expected") or [])
     print(f"Test questions to protect: {len(tests)} | maddeler they expect: {len(protected)}")
 
-    keep, dropped = [], []
+    keep, dropped, seen, dupes = [], [], set(), 0
     for p in sorted((ROOT / "data/private/books").glob("*.pairs.jsonl")):
         for pair in load(p):
+            key = re.sub(r"\W+", " ", pair["question"].lower()).strip()
+            if key in seen:          # same question printed in two books
+                dupes += 1
+                continue
+            seen.add(key)
             s = shingles(pair["question"])
             worst = max(((len(s & ts) / max(1, min(len(s), len(ts))), tid) for tid, ts in tests),
                         default=(0.0, None))
@@ -107,10 +113,14 @@ def main() -> None:
             else:
                 keep.append(row)
 
-    code_made = code_made_pairs(protected, random.Random(42))
-    keep += code_made
-    print(f"Code-made pairs: {sum(r['source'] == 'code-citation' for r in code_made)} citation, "
-          f"{sum(r['source'] == 'code-heading' for r in code_made)} heading")
+    print(f"Book pairs: {len(keep)} kept | exact duplicates skipped: {dupes}")
+    # v2 (book + code-made) lowered ÖSYM hit@5 88% -> 82% and was rejected (decision log
+    # 2026-11-29), so code-made pairs are opt-in.
+    if "--code-made" in sys.argv:
+        code_made = code_made_pairs(protected, random.Random(42))
+        keep += code_made
+        print(f"Code-made pairs: {sum(r['source'] == 'code-citation' for r in code_made)} citation, "
+              f"{sum(r['source'] == 'code-heading' for r in code_made)} heading")
 
     out = ROOT / "data/private"
     (out / "train_pairs.jsonl").write_text(

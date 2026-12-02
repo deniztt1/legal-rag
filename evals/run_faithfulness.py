@@ -127,7 +127,8 @@ def judge(provider, conn, question: str, claims: list[Claim]) -> tuple[list[dict
 
 def plant_error(row: dict, claims: list[Claim]) -> Claim | None:
     """The first claim, but pointing at the lowest-ranked source the answer never cited."""
-    unused = [s for s in row["sources"] if s not in row["citations"]]
+    # closed-book answers (evals/run_closed_book.py) have no sources: nothing to plant
+    unused = [s for s in row.get("sources", []) if s not in row["citations"]]
     if not claims or not unused:
         return None
     return Claim(claims[0].text, [unused[-1]])
@@ -155,7 +156,7 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     answer_model = os.environ["LLM_MODEL"]
     judge_model = os.getenv("JUDGE_MODEL") or answer_model
-    path = (Path(sys.argv[1]) if len(sys.argv) > 1
+    path = (Path(sys.argv[1]).resolve() if len(sys.argv) > 1
             else ROOT / f"evals/results/answers_questions_{answer_model}.jsonl")
     rows = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
     rows = [r for r in rows if not r["refused"]]  # refusals have no claims
@@ -206,8 +207,10 @@ def main() -> None:
     stem = f"faithfulness_{path.stem.removeprefix('answers_')}_judge-{judge_model}"
     (out_dir / f"{stem}.jsonl").write_text(
         "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in results), encoding="utf-8")
-    write_review(results, out_dir / "faithfulness_review.md")
-    print(f"Saved {(out_dir / stem).relative_to(ROOT)}.jsonl and faithfulness_review.md")
+    # the default run feeds the human spot-check file; other runs must not overwrite it
+    review = ("faithfulness_review.md" if len(sys.argv) == 1 else f"{stem}.review.md")
+    write_review(results, out_dir / review)
+    print(f"Saved {(out_dir / stem).relative_to(ROOT)}.jsonl and {review}")
 
 
 if __name__ == "__main__":

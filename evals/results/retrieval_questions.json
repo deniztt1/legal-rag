@@ -1,5 +1,320 @@
 {
- "MAIN": {
+ "keyword": {
+  "anayasa-01": {
+   "rank": null,
+   "top": [
+    "ANAYASA m. 148",
+    "CMK m. 248",
+    "CMK m. 2"
+   ],
+   "top_score": 0.03859984
+  },
+  "anayasa-02": {
+   "rank": 3,
+   "top": [
+    "ANAYASA m. 26",
+    "ANAYASA m. 28",
+    "ANAYASA m. 13"
+   ],
+   "top_score": 0.05535796
+  },
+  "anayasa-03": {
+   "rank": 1,
+   "top": [
+    "ANAYASA m. 38",
+    "ANAYASA m. 19",
+    "CMK m. 142"
+   ],
+   "top_score": 0.033199575
+  },
+  "anayasa-04": {
+   "rank": 2,
+   "top": [
+    "İYUK m. 27",
+    "ANAYASA m. 148",
+    "ANAYASA m. 149"
+   ],
+   "top_score": 0.042639334
+  },
+  "tmk-01": {
+   "rank": 1,
+   "top": [
+    "TMK m. 166",
+    "TMK m. 164",
+    "TMK m. 163"
+   ],
+   "top_score": 0.06267929
+  },
+  "tmk-02": {
+   "rank": 8,
+   "top": [
+    "HMK m. 232",
+    "HMK m. 170",
+    "TMK m. 12"
+   ],
+   "top_score": 0.037995443
+  },
+  "tmk-03": {
+   "rank": 3,
+   "top": [
+    "İYUK m. 27",
+    "CMK m. 25",
+    "TMK m. 175"
+   ],
+   "top_score": 0.036475625
+  },
+  "tmk-04": {
+   "rank": 9,
+   "top": [
+    "TMK m. 164",
+    "HMK m. 382",
+    "CMK m. 253"
+   ],
+   "top_score": 0.050920032
+  },
+  "tmk-05": {
+   "rank": 3,
+   "top": [
+    "TMK m. 512",
+    "TMK m. 513",
+    "TMK m. 510"
+   ],
+   "top_score": 0.08521112
+  },
+  "tmk-06": {
+   "rank": null,
+   "top": [
+    "TMK m. 561",
+    "TMK m. 510",
+    "TMK m. 644"
+   ],
+   "top_score": 0.07806797
+  },
+  "tmk-07": {
+   "rank": null,
+   "top": [
+    "ANAYASA m. 130",
+    "ANAYASA m. 20",
+    "ANAYASA m. 51"
+   ],
+   "top_score": 0.05495267
+  },
+  "tbk-01": {
+   "rank": 4,
+   "top": [
+    "ANAYASA m. 106",
+    "TCK m. 51",
+    "TMK m. 254"
+   ],
+   "top_score": 0.0341959
+  },
+  "tbk-02": {
+   "rank": 4,
+   "top": [
+    "TBK m. 21",
+    "TBK m. 462",
+    "CMK m. 142"
+   ],
+   "top_score": 0.077505074
+  },
+  "tbk-03": {
+   "rank": 2,
+   "top": [
+    "CMK m. 141",
+    "TBK m. 72",
+    "HMK m. 399"
+   ],
+   "top_score": 0.04395862
+  },
+  "tbk-04": {
+   "rank": null,
+   "top": [
+    "TMK m. 492",
+    "TCK m. 66",
+    "CMK m. 231"
+   ],
+   "top_score": 0.058175247
+  },
+  "tbk-05": {
+   "rank": null,
+   "top": [
+    "TMK m. 254",
+    "TCK m. 116",
+    "HMK m. 382"
+   ],
+   "top_score": 0.042142373
+  },
+  "tbk-06": {
+   "rank": 3,
+   "top": [
+    "TMK m. 818",
+    "HMK m. 315",
+    "TBK m. 28"
+   ],
+   "top_score": 0.045594532
+  },
+  "tck-01": {
+   "rank": null,
+   "top": [
+    "TCK m. 294",
+    "TCK m. 76",
+    "TCK m. 58"
+   ],
+   "top_score": 0.079416685
+  },
+  "tck-02": {
+   "rank": null,
+   "top": [
+    "CMK m. 142",
+    "TMK m. 173",
+    "CMK m. 253"
+   ],
+   "top_score": 0.04264938
+  },
+  "tck-03": {
+   "rank": null,
+   "top": [
+    "CMK m. 128/A",
+    "TCK m. 75",
+    "TCK m. 290"
+   ],
+   "top_score": 0.053372916
+  },
+  "tck-04": {
+   "rank": 1,
+   "top": [
+    "TCK m. 168",
+    "TCK m. 75",
+    "TCK m. 248"
+   ],
+   "top_score": 0.04164301
+  },
+  "tck-05": {
+   "rank": null,
+   "top": [
+    "CMK m. 82",
+    "CMK m. 100",
+    "CMK m. 140"
+   ],
+   "top_score": 0.030396355
+  },
+  "cmk-01": {
+   "rank": null,
+   "top": [
+    "ANAYASA m. 67"
+   ],
+   "top_score": 0.06079271
+  },
+  "cmk-02": {
+   "rank": 1,
+   "top": [
+    "CMK m. 91",
+    "TCK m. 272",
+    "TCK m. 294"
+   ],
+   "top_score": 0.060323853
+  },
+  "cmk-03": {
+   "rank": 2,
+   "top": [
+    "CMK m. 135",
+    "CMK m. 147",
+    "CMK m. 247"
+   ],
+   "top_score": 0.044267707
+  },
+  "cmk-04": {
+   "rank": 1,
+   "top": [
+    "CMK m. 253",
+    "CMK m. 128",
+    "CMK m. 248"
+   ],
+   "top_score": 0.06414981
+  },
+  "hmk-01": {
+   "rank": 1,
+   "top": [
+    "HMK m. 132",
+    "CMK m. 253",
+    "İYUK m. 27"
+   ],
+   "top_score": 0.080497436
+  },
+  "hmk-02": {
+   "rank": 6,
+   "top": [
+    "HMK m. 38",
+    "CMK m. 25",
+    "CMK m. 24"
+   ],
+   "top_score": 0.090022296
+  },
+  "hmk-03": {
+   "rank": 1,
+   "top": [
+    "HMK m. 119",
+    "HMK m. 129",
+    "İYUK m. 15"
+   ],
+   "top_score": 0.044665754
+  },
+  "iyuk-01": {
+   "rank": null,
+   "top": [
+    "ANAYASA m. Geçici 19",
+    "İYUK m. 46",
+    "İYUK m. 45"
+   ],
+   "top_score": 0.0587025
+  },
+  "iyuk-02": {
+   "rank": 1,
+   "top": [
+    "İYUK m. 27",
+    "İYUK m. 48",
+    "İYUK m. 26"
+   ],
+   "top_score": 0.07818685
+  },
+  "refuse-01": {
+   "rank": null,
+   "top": [
+    "TBK m. 438",
+    "TBK m. 439",
+    "TBK m. 55"
+   ],
+   "top_score": 0.04327259
+  },
+  "refuse-02": {
+   "rank": null,
+   "top": [
+    "HMK m. 382",
+    "TBK m. 584",
+    "TMK m. 702"
+   ],
+   "top_score": 0.027089342
+  },
+  "refuse-03": {
+   "rank": null,
+   "top": [
+    "CMK m. 307",
+    "HMK m. 364",
+    "HMK m. 391"
+   ],
+   "top_score": 0.04867525
+  },
+  "refuse-04": {
+   "rank": null,
+   "top": [
+    "ANAYASA m. Geçici 19",
+    "İYUK m. 46",
+    "CMK m. 253"
+   ],
+   "top_score": 0.05269748
+  }
+ },
+ "vector": {
   "anayasa-01": {
    "rank": 1,
    "top": [
@@ -7,52 +322,52 @@
     "ANAYASA m. 28",
     "ANAYASA m. 177"
    ],
-   "top_score": 0.5619933378648981
+   "top_score": 0.5406065353063444
   },
   "anayasa-02": {
    "rank": 1,
    "top": [
     "ANAYASA m. 13",
     "ANAYASA m. 15",
-    "ANAYASA m. 16"
+    "ANAYASA m. 14"
    ],
-   "top_score": 0.7744618287484877
+   "top_score": 0.7453609067873601
   },
   "anayasa-03": {
-   "rank": 3,
+   "rank": 2,
    "top": [
     "CMK m. 48",
-    "TCK m. 115",
-    "ANAYASA m. 38"
+    "ANAYASA m. 38",
+    "TCK m. 131"
    ],
-   "top_score": 0.4536130683775689
+   "top_score": 0.3957804440923469
   },
   "anayasa-04": {
    "rank": 1,
    "top": [
     "ANAYASA m. 148",
-    "ANAYASA m. Geçici 18",
-    "ANAYASA m. 146"
+    "ANAYASA m. 146",
+    "ANAYASA m. Geçici 18"
    ],
-   "top_score": 0.6184804594993
+   "top_score": 0.5635053583512952
   },
   "tmk-01": {
    "rank": 1,
    "top": [
     "TMK m. 166",
-    "TMK m. 167",
-    "TMK m. 164"
+    "TMK m. 195",
+    "TMK m. 185"
    ],
-   "top_score": 0.7927195716804399
+   "top_score": 0.7018448797423823
   },
   "tmk-02": {
    "rank": 1,
    "top": [
     "TMK m. 11",
     "TMK m. 12",
-    "TMK m. 313"
+    "TMK m. 470"
    ],
-   "top_score": 0.6826666894580158
+   "top_score": 0.6169452343365265
   },
   "tmk-03": {
    "rank": 1,
@@ -61,43 +376,43 @@
     "TMK m. 364",
     "TMK m. 176"
    ],
-   "top_score": 0.6549401690754001
+   "top_score": 0.5296109662084075
   },
   "tmk-04": {
-   "rank": 3,
+   "rank": 2,
    "top": [
     "TMK m. 150",
-    "TMK m. 164",
-    "TMK m. 161"
+    "TMK m. 161",
+    "TMK m. 162"
    ],
-   "top_score": 0.5703782675533081
+   "top_score": 0.5090198619635405
   },
   "tmk-05": {
    "rank": 1,
    "top": [
     "TMK m. 510",
     "TMK m. 512",
-    "TMK m. 513"
+    "TMK m. 578"
    ],
-   "top_score": 0.6120893884704653
+   "top_score": 0.5134048174574831
   },
   "tmk-06": {
    "rank": 1,
    "top": [
     "TMK m. 506",
-    "TMK m. 561",
-    "TMK m. 511"
+    "TMK m. 646",
+    "TMK m. 561"
    ],
-   "top_score": 0.6681061906370629
+   "top_score": 0.6230537796335321
   },
   "tmk-07": {
-   "rank": 2,
+   "rank": 1,
    "top": [
-    "ANAYASA m. 10",
     "TMK m. 8",
-    "ANAYASA m. 40"
+    "ANAYASA m. 10",
+    "ANAYASA m. 60"
    ],
-   "top_score": 0.5431981964091916
+   "top_score": 0.515356434185666
   },
   "tbk-01": {
    "rank": 1,
@@ -106,7 +421,7 @@
     "TBK m. 336",
     "TBK m. 265"
    ],
-   "top_score": 0.5374502289005593
+   "top_score": 0.45988979217768877
   },
   "tbk-02": {
    "rank": 1,
@@ -115,86 +430,720 @@
     "TBK m. 21",
     "TBK m. 23"
    ],
-   "top_score": 0.763981119753783
+   "top_score": 0.7029822246751715
   },
   "tbk-03": {
    "rank": 1,
    "top": [
     "TBK m. 72",
-    "TMK m. 493",
-    "HMK m. 399"
+    "HMK m. 399",
+    "HMK m. 16"
    ],
-   "top_score": 0.5860910415953873
+   "top_score": 0.5031878505673048
   },
   "tbk-04": {
-   "rank": 1,
+   "rank": 2,
    "top": [
-    "TBK m. 146",
     "TCK m. 72",
-    "TBK m. 149"
+    "TBK m. 146",
+    "TBK m. 147"
    ],
-   "top_score": 0.5052816031231382
+   "top_score": 0.46045928458640395
   },
   "tbk-05": {
-   "rank": 6,
+   "rank": null,
    "top": [
     "TBK m. 321",
     "TBK m. 320",
     "TBK m. 345"
    ],
-   "top_score": 0.5537645408037317
+   "top_score": 0.47835893724860745
   },
   "tbk-06": {
-   "rank": 3,
+   "rank": 1,
    "top": [
-    "TCK m. 163",
+    "TBK m. 28",
     "TMK m. 818",
-    "TBK m. 28"
+    "TCK m. 163"
    ],
-   "top_score": 0.410367423288972
+   "top_score": 0.3335053941404258
   },
   "tck-01": {
    "rank": 1,
    "top": [
     "TCK m. 81",
-    "TCK m. 82",
-    "TCK m. 86"
+    "TCK m. 86",
+    "TCK m. 82"
    ],
-   "top_score": 0.6897165039523464
+   "top_score": 0.5679162145042889
   },
   "tck-02": {
-   "rank": 2,
+   "rank": 1,
    "top": [
-    "TBK m. 64",
     "TCK m. 25",
-    "TCK m. 106"
+    "TBK m. 64",
+    "TBK m. 49"
    ],
-   "top_score": 0.5537059049329844
+   "top_score": 0.5203486599699119
   },
   "tck-03": {
-   "rank": 3,
+   "rank": 2,
    "top": [
     "TCK m. 142",
-    "TCK m. 144",
-    "TCK m. 141"
+    "TCK m. 141",
+    "TCK m. 144"
    ],
-   "top_score": 0.6758640242751794
+   "top_score": 0.5145463791166277
   },
   "tck-04": {
    "rank": 1,
    "top": [
     "TCK m. 168",
     "TCK m. 248",
-    "TCK m. 293"
+    "TCK m. 201"
    ],
-   "top_score": 0.6836583797876532
+   "top_score": 0.5894960663548229
+  },
+  "tck-05": {
+   "rank": null,
+   "top": [
+    "CMK m. 82",
+    "CMK m. 140",
+    "TCK m. 180"
+   ],
+   "top_score": 0.2305199543932691
+  },
+  "cmk-01": {
+   "rank": 1,
+   "top": [
+    "CMK m. 100",
+    "CMK m. 101",
+    "ANAYASA m. 19"
+   ],
+   "top_score": 0.6247746226149492
+  },
+  "cmk-02": {
+   "rank": 1,
+   "top": [
+    "CMK m. 91",
+    "CMK m. 135",
+    "ANAYASA m. 19"
+   ],
+   "top_score": 0.5631139439967596
+  },
+  "cmk-03": {
+   "rank": 1,
+   "top": [
+    "CMK m. 147",
+    "CMK m. 2",
+    "CMK m. 45"
+   ],
+   "top_score": 0.521652024938586
+  },
+  "cmk-04": {
+   "rank": 1,
+   "top": [
+    "CMK m. 253",
+    "CMK m. 254",
+    "CMK m. 255"
+   ],
+   "top_score": 0.6096128540112907
+  },
+  "hmk-01": {
+   "rank": 1,
+   "top": [
+    "HMK m. 132",
+    "HMK m. 133",
+    "HMK m. 13"
+   ],
+   "top_score": 0.6182279100499924
+  },
+  "hmk-02": {
+   "rank": 1,
+   "top": [
+    "HMK m. 36",
+    "HMK m. 38",
+    "CMK m. 24"
+   ],
+   "top_score": 0.5640420020870847
+  },
+  "hmk-03": {
+   "rank": 1,
+   "top": [
+    "HMK m. 119",
+    "HMK m. 129",
+    "HMK m. 121"
+   ],
+   "top_score": 0.4212397702687546
+  },
+  "iyuk-01": {
+   "rank": 9,
+   "top": [
+    "İYUK m. 11",
+    "İYUK m. 10",
+    "İYUK m. 27"
+   ],
+   "top_score": 0.5234365336721047
+  },
+  "iyuk-02": {
+   "rank": 1,
+   "top": [
+    "İYUK m. 27",
+    "İYUK m. 52",
+    "HMK m. 381"
+   ],
+   "top_score": 0.5650933540244769
+  },
+  "refuse-01": {
+   "rank": null,
+   "top": [
+    "TBK m. 55",
+    "TBK m. 401",
+    "TBK m. 403"
+   ],
+   "top_score": 0.3761416250961842
+  },
+  "refuse-02": {
+   "rank": null,
+   "top": [
+    "TBK m. 620",
+    "TBK m. 639",
+    "TBK m. 625"
+   ],
+   "top_score": 0.4057230178397725
+  },
+  "refuse-03": {
+   "rank": null,
+   "top": [
+    "İYUK m. 42",
+    "İYUK m. Ek 3",
+    "İYUK m. 46"
+   ],
+   "top_score": 0.27663465164517376
+  },
+  "refuse-04": {
+   "rank": null,
+   "top": [
+    "TMK m. 488",
+    "HMK m. 398",
+    "İYUK m. Geçici 11"
+   ],
+   "top_score": 0.41384612853840697
+  }
+ },
+ "hyb(1:1)": {
+  "anayasa-01": {
+   "rank": 3,
+   "top": [
+    "ANAYASA m. 148",
+    "ANAYASA m. 22",
+    "ANAYASA m. 26"
+   ],
+   "top_score": 0.031544957774465976
+  },
+  "anayasa-02": {
+   "rank": 1,
+   "top": [
+    "ANAYASA m. 13",
+    "ANAYASA m. 26",
+    "ANAYASA m. 14"
+   ],
+   "top_score": 0.032018442622950824
+  },
+  "anayasa-03": {
+   "rank": 1,
+   "top": [
+    "ANAYASA m. 38",
+    "CMK m. 48",
+    "ANAYASA m. 19"
+   ],
+   "top_score": 0.03252247488101534
+  },
+  "anayasa-04": {
+   "rank": 1,
+   "top": [
+    "ANAYASA m. 148",
+    "ANAYASA m. 149",
+    "ANAYASA m. Geçici 18"
+   ],
+   "top_score": 0.03252247488101534
+  },
+  "tmk-01": {
+   "rank": 1,
+   "top": [
+    "TMK m. 166",
+    "TMK m. 164",
+    "TMK m. 195"
+   ],
+   "top_score": 0.03278688524590164
+  },
+  "tmk-02": {
+   "rank": 2,
+   "top": [
+    "TMK m. 12",
+    "TMK m. 11",
+    "TCK m. 33"
+   ],
+   "top_score": 0.03200204813108039
+  },
+  "tmk-03": {
+   "rank": 1,
+   "top": [
+    "TMK m. 175",
+    "İYUK m. 27",
+    "CMK m. 25"
+   ],
+   "top_score": 0.03177805800756621
+  },
+  "tmk-04": {
+   "rank": 2,
+   "top": [
+    "TMK m. 164",
+    "TMK m. 161",
+    "TMK m. 162"
+   ],
+   "top_score": 0.032018442622950824
+  },
+  "tmk-05": {
+   "rank": 2,
+   "top": [
+    "TMK m. 512",
+    "TMK m. 510",
+    "TMK m. 513"
+   ],
+   "top_score": 0.03252247488101534
+  },
+  "tmk-06": {
+   "rank": 2,
+   "top": [
+    "TMK m. 561",
+    "TMK m. 506",
+    "TMK m. 510"
+   ],
+   "top_score": 0.032266458495966696
+  },
+  "tmk-07": {
+   "rank": 2,
+   "top": [
+    "ANAYASA m. 130",
+    "TMK m. 8",
+    "ANAYASA m. 20"
+   ],
+   "top_score": 0.01639344262295082
+  },
+  "tbk-01": {
+   "rank": 1,
+   "top": [
+    "TBK m. 342",
+    "TBK m. 336",
+    "TBK m. 347"
+   ],
+   "top_score": 0.031544957774465976
+  },
+  "tbk-02": {
+   "rank": 2,
+   "top": [
+    "TBK m. 21",
+    "TBK m. 20",
+    "TBK m. 462"
+   ],
+   "top_score": 0.03252247488101534
+  },
+  "tbk-03": {
+   "rank": 1,
+   "top": [
+    "TBK m. 72",
+    "HMK m. 399",
+    "TMK m. 493"
+   ],
+   "top_score": 0.03252247488101534
+  },
+  "tbk-04": {
+   "rank": 5,
+   "top": [
+    "TCK m. 66",
+    "TMK m. 492",
+    "TMK m. 493"
+   ],
+   "top_score": 0.030621785881252923
+  },
+  "tbk-05": {
+   "rank": null,
+   "top": [
+    "TBK m. Geçici 2",
+    "TBK m. Geçici 1",
+    "TBK m. 322"
+   ],
+   "top_score": 0.029850746268656716
+  },
+  "tbk-06": {
+   "rank": 2,
+   "top": [
+    "TMK m. 818",
+    "TBK m. 28",
+    "TMK m. 693"
+   ],
+   "top_score": 0.03252247488101534
+  },
+  "tck-01": {
+   "rank": 8,
+   "top": [
+    "TCK m. 82",
+    "TCK m. 76",
+    "TCK m. 31"
+   ],
+   "top_score": 0.030158730158730156
+  },
+  "tck-02": {
+   "rank": 2,
+   "top": [
+    "CMK m. 142",
+    "TCK m. 25",
+    "TMK m. 173"
+   ],
+   "top_score": 0.01639344262295082
+  },
+  "tck-03": {
+   "rank": 6,
+   "top": [
+    "TCK m. 142",
+    "TCK m. 282",
+    "ANAYASA m. 38"
+   ],
+   "top_score": 0.03131881575727918
+  },
+  "tck-04": {
+   "rank": 1,
+   "top": [
+    "TCK m. 168",
+    "TCK m. 248",
+    "TCK m. 290"
+   ],
+   "top_score": 0.03278688524590164
   },
   "tck-05": {
    "rank": 1,
    "top": [
     "TCK m. 81",
-    "CMK m. 140",
-    "CMK m. 82"
+    "CMK m. 82",
+    "CMK m. 140"
+   ],
+   "top_score": 1.0
+  },
+  "cmk-01": {
+   "rank": 2,
+   "top": [
+    "ANAYASA m. 67",
+    "CMK m. 100",
+    "CMK m. 101"
+   ],
+   "top_score": 0.01639344262295082
+  },
+  "cmk-02": {
+   "rank": 1,
+   "top": [
+    "CMK m. 91",
+    "ANAYASA m. 19",
+    "TCK m. 191"
+   ],
+   "top_score": 0.03278688524590164
+  },
+  "cmk-03": {
+   "rank": 1,
+   "top": [
+    "CMK m. 147",
+    "CMK m. 135",
+    "CMK m. 2"
+   ],
+   "top_score": 0.03252247488101534
+  },
+  "cmk-04": {
+   "rank": 1,
+   "top": [
+    "CMK m. 253",
+    "TCK m. 75",
+    "CMK m. 250"
+   ],
+   "top_score": 0.03278688524590164
+  },
+  "hmk-01": {
+   "rank": 1,
+   "top": [
+    "HMK m. 132",
+    "HMK m. 110",
+    "CMK m. 253"
+   ],
+   "top_score": 0.03278688524590164
+  },
+  "hmk-02": {
+   "rank": 3,
+   "top": [
+    "HMK m. 38",
+    "CMK m. 24",
+    "HMK m. 36"
+   ],
+   "top_score": 0.03252247488101534
+  },
+  "hmk-03": {
+   "rank": 1,
+   "top": [
+    "HMK m. 119",
+    "HMK m. 129",
+    "İYUK m. 3"
+   ],
+   "top_score": 1.0
+  },
+  "iyuk-01": {
+   "rank": null,
+   "top": [
+    "İYUK m. 27",
+    "İYUK m. Geçici 11",
+    "İYUK m. 46"
+   ],
+   "top_score": 0.03125763125763126
+  },
+  "iyuk-02": {
+   "rank": 1,
+   "top": [
+    "İYUK m. 27",
+    "İYUK m. 52",
+    "ANAYASA m. 125"
+   ],
+   "top_score": 0.03278688524590164
+  },
+  "refuse-01": {
+   "rank": null,
+   "top": [
+    "TBK m. 55",
+    "TBK m. 439",
+    "TBK m. 407"
+   ],
+   "top_score": 0.032266458495966696
+  },
+  "refuse-02": {
+   "rank": null,
+   "top": [
+    "TMK m. 702",
+    "TBK m. 625",
+    "TBK m. 632"
+   ],
+   "top_score": 0.029571646010002173
+  },
+  "refuse-03": {
+   "rank": null,
+   "top": [
+    "CMK m. 304",
+    "CMK m. 128/A",
+    "HMK m. 370"
+   ],
+   "top_score": 0.029631255487269532
+  },
+  "refuse-04": {
+   "rank": null,
+   "top": [
+    "İYUK m. Geçici 11",
+    "İYUK m. 20/A",
+    "İYUK m. 27"
+   ],
+   "top_score": 0.03149801587301587
+  }
+ },
+ "MAIN": {
+  "anayasa-01": {
+   "rank": 1,
+   "top": [
+    "ANAYASA m. 26",
+    "ANAYASA m. 28",
+    "ANAYASA m. 177"
+   ],
+   "top_score": 0.5406065353063444
+  },
+  "anayasa-02": {
+   "rank": 1,
+   "top": [
+    "ANAYASA m. 13",
+    "ANAYASA m. 15",
+    "ANAYASA m. 14"
+   ],
+   "top_score": 0.7453609067873601
+  },
+  "anayasa-03": {
+   "rank": 2,
+   "top": [
+    "CMK m. 48",
+    "ANAYASA m. 38",
+    "TCK m. 131"
+   ],
+   "top_score": 0.3957804440923469
+  },
+  "anayasa-04": {
+   "rank": 1,
+   "top": [
+    "ANAYASA m. 148",
+    "ANAYASA m. 146",
+    "ANAYASA m. Geçici 18"
+   ],
+   "top_score": 0.5635053583512952
+  },
+  "tmk-01": {
+   "rank": 1,
+   "top": [
+    "TMK m. 166",
+    "TMK m. 195",
+    "TMK m. 185"
+   ],
+   "top_score": 0.7018448797423823
+  },
+  "tmk-02": {
+   "rank": 1,
+   "top": [
+    "TMK m. 11",
+    "TMK m. 12",
+    "TMK m. 470"
+   ],
+   "top_score": 0.6169452343365265
+  },
+  "tmk-03": {
+   "rank": 1,
+   "top": [
+    "TMK m. 175",
+    "TMK m. 364",
+    "TMK m. 176"
+   ],
+   "top_score": 0.5296109662084075
+  },
+  "tmk-04": {
+   "rank": 2,
+   "top": [
+    "TMK m. 150",
+    "TMK m. 161",
+    "TMK m. 162"
+   ],
+   "top_score": 0.5090198619635405
+  },
+  "tmk-05": {
+   "rank": 1,
+   "top": [
+    "TMK m. 510",
+    "TMK m. 512",
+    "TMK m. 578"
+   ],
+   "top_score": 0.5134048174574831
+  },
+  "tmk-06": {
+   "rank": 1,
+   "top": [
+    "TMK m. 506",
+    "TMK m. 646",
+    "TMK m. 561"
+   ],
+   "top_score": 0.6230537796335321
+  },
+  "tmk-07": {
+   "rank": 1,
+   "top": [
+    "TMK m. 8",
+    "ANAYASA m. 10",
+    "ANAYASA m. 60"
+   ],
+   "top_score": 0.515356434185666
+  },
+  "tbk-01": {
+   "rank": 1,
+   "top": [
+    "TBK m. 342",
+    "TBK m. 336",
+    "TBK m. 265"
+   ],
+   "top_score": 0.45988979217768877
+  },
+  "tbk-02": {
+   "rank": 1,
+   "top": [
+    "TBK m. 20",
+    "TBK m. 21",
+    "TBK m. 23"
+   ],
+   "top_score": 0.7029822246751715
+  },
+  "tbk-03": {
+   "rank": 1,
+   "top": [
+    "TBK m. 72",
+    "HMK m. 399",
+    "HMK m. 16"
+   ],
+   "top_score": 0.5031878505673048
+  },
+  "tbk-04": {
+   "rank": 2,
+   "top": [
+    "TCK m. 72",
+    "TBK m. 146",
+    "TBK m. 147"
+   ],
+   "top_score": 0.46045928458640395
+  },
+  "tbk-05": {
+   "rank": 9,
+   "top": [
+    "TBK m. 321",
+    "TBK m. 320",
+    "TBK m. 345"
+   ],
+   "top_score": 0.47835893724860745
+  },
+  "tbk-06": {
+   "rank": 1,
+   "top": [
+    "TBK m. 28",
+    "TMK m. 818",
+    "TCK m. 163"
+   ],
+   "top_score": 0.3335053941404258
+  },
+  "tck-01": {
+   "rank": 1,
+   "top": [
+    "TCK m. 81",
+    "TCK m. 86",
+    "TCK m. 82"
+   ],
+   "top_score": 0.5679162145042889
+  },
+  "tck-02": {
+   "rank": 1,
+   "top": [
+    "TCK m. 25",
+    "TBK m. 64",
+    "TBK m. 49"
+   ],
+   "top_score": 0.5203486599699119
+  },
+  "tck-03": {
+   "rank": 2,
+   "top": [
+    "TCK m. 142",
+    "TCK m. 141",
+    "TCK m. 144"
+   ],
+   "top_score": 0.5145463791166277
+  },
+  "tck-04": {
+   "rank": 1,
+   "top": [
+    "TCK m. 168",
+    "TCK m. 248",
+    "TCK m. 201"
+   ],
+   "top_score": 0.5894960663548229
+  },
+  "tck-05": {
+   "rank": 1,
+   "top": [
+    "TCK m. 81",
+    "CMK m. 82",
+    "CMK m. 140"
    ],
    "top_score": 1.0
   },
@@ -205,16 +1154,16 @@
     "CMK m. 101",
     "ANAYASA m. 19"
    ],
-   "top_score": 0.6518304444369234
+   "top_score": 0.6247746226149492
   },
   "cmk-02": {
    "rank": 1,
    "top": [
     "CMK m. 91",
-    "ANAYASA m. 19",
-    "CMK m. 94"
+    "CMK m. 135",
+    "ANAYASA m. 19"
    ],
-   "top_score": 0.627222936906694
+   "top_score": 0.5631139439967596
   },
   "cmk-03": {
    "rank": 1,
@@ -223,7 +1172,7 @@
     "CMK m. 2",
     "CMK m. 45"
    ],
-   "top_score": 0.5652086913974403
+   "top_score": 0.521652024938586
   },
   "cmk-04": {
    "rank": 1,
@@ -232,25 +1181,25 @@
     "CMK m. 254",
     "CMK m. 255"
    ],
-   "top_score": 0.6689068290026154
+   "top_score": 0.6096128540112907
   },
   "hmk-01": {
    "rank": 1,
    "top": [
     "HMK m. 132",
     "HMK m. 133",
-    "HMK m. 57"
+    "HMK m. 13"
    ],
-   "top_score": 0.7243290122476008
+   "top_score": 0.6182279100499924
   },
   "hmk-02": {
    "rank": 1,
    "top": [
     "HMK m. 36",
-    "CMK m. 24",
-    "HMK m. 38"
+    "HMK m. 38",
+    "CMK m. 24"
    ],
-   "top_score": 0.6789524849543664
+   "top_score": 0.5640420020870847
   },
   "hmk-03": {
    "rank": 1,
@@ -262,13 +1211,13 @@
    "top_score": 1.0
   },
   "iyuk-01": {
-   "rank": null,
+   "rank": 9,
    "top": [
     "İYUK m. 11",
     "İYUK m. 10",
-    "ANAYASA m. 151"
+    "İYUK m. 27"
    ],
-   "top_score": 0.6211842545608897
+   "top_score": 0.5234365336721047
   },
   "iyuk-02": {
    "rank": 1,
@@ -277,43 +1226,43 @@
     "İYUK m. 52",
     "HMK m. 381"
    ],
-   "top_score": 0.6163860822663764
+   "top_score": 0.5650933540244769
   },
   "refuse-01": {
    "rank": null,
    "top": [
     "TBK m. 55",
-    "TBK m. 407",
+    "TBK m. 401",
     "TBK m. 403"
    ],
-   "top_score": 0.4785964251920811
+   "top_score": 0.3761416250961842
   },
   "refuse-02": {
    "rank": null,
    "top": [
-    "TMK m. 385",
-    "TMK m. 376",
-    "TBK m. 620"
+    "TBK m. 620",
+    "TBK m. 639",
+    "TBK m. 625"
    ],
-   "top_score": 0.4315852766899222
+   "top_score": 0.4057230178397725
   },
   "refuse-03": {
    "rank": null,
    "top": [
-    "İYUK m. 46",
-    "HMK m. 382",
-    "HMK m. 369"
+    "İYUK m. 42",
+    "İYUK m. Ek 3",
+    "İYUK m. 46"
    ],
-   "top_score": 0.39420381041779795
+   "top_score": 0.27663465164517376
   },
   "refuse-04": {
    "rank": null,
    "top": [
     "TMK m. 488",
-    "TMK m. 435",
-    "HMK m. 398"
+    "HMK m. 398",
+    "İYUK m. Geçici 11"
    ],
-   "top_score": 0.5399732462479587
+   "top_score": 0.41384612853840697
   }
  }
 }

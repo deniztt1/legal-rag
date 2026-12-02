@@ -334,3 +334,56 @@ CI" is NOT possible yet: evals need the fine-tuned model (licensed training
 data → never uploaded), Neon and OpenAI keys. Evals stay local; their results
 are committed in `evals/results/`. Revisit if the model gets hosted somewhere
 private (Hukuki Zeka integration).
+
+## 2026-12-02: Scanned prep books (OCR) → v3 model goes live
+
+**Why:** v1's remaining small per-question drops were to be fixed with more
+real data, not by tuning against the test set (see 2026-11-29).
+
+**OCR pipeline** (all local, free): `train/ocr_books.py` renders pages
+(PyMuPDF) and runs `train/ocr_windows.ps1`, the OCR engine built into Windows
+(Turkish, 0.4 s/page; no install). `train/ocr_to_text.py` restores reading
+order: per page it finds column gutters from the line boxes (1, 2 or 4
+columns), treats narrow strips as number margins, and groups lines into
+visual rows (options printed side by side). `train/parse_ocr_bank.py` splits
+"N. stem / A)–E) / Çözüm: … Cevap X'dir" with OCR-tolerant patterns; a
+question with a lost option letter is **skipped, not guessed**.
+
+**Test-set protection, second layer:** questions whose source line names
+HMGS, İdari Yargı Ön Sınavı or KPSS (the exams the private ÖSYM test set is
+built from) are dropped at parse time (230), even before
+`build_train_set.py`'s near-copy check (which then dropped only 4 more).
+
+**First batch: SB-2026 series** (2,420 pages, 7 books, one per law; newer
+edition of the Müessir books, same authors, so not both): 1,870 questions →
+labelled with the same 3 signals ($3.35) → 1,288 pairs kept. Training set:
+1,699 book pairs, 731 madde. `build_train_set.py` is now book-only by
+default (the code-made pairs of the rejected v2 are opt-in: `--code-made`).
+
+**v3 = v1 recipe, only more data.** Same settings, best epoch by dev MRR.
+`evals/compare_models.py`, MAIN (citation lookup + vector):
+
+| Set | v1 hit@1 | v1 hit@5 | v1 MRR | v3 hit@1 | v3 hit@5 | v3 MRR |
+|---|---|---|---|---|---|---|
+| public (31) | 74% | 94% | 0.82 | 81% | 94% | 0.88 |
+| ÖSYM (223) | 70% | 88% | 0.78 | 72% | 90% | 0.79 |
+
+By law (ÖSYM hit@5): no group worse; TBK hit@1 60→69%, HMK 54→61%.
+ANAYASA and CMK hit@1 each lost 1 question. Per question: 29 better,
+21 worse (mostly 1→2); 6 entered the top 5, 2 left it. tbk-06 5→1,
+iyuk-01 not found→9. Modest but consistent → **user switched to v3.**
+Live: `.env` EMBED_MODEL → models/bge-m3-legal-v3, all 3,119 maddeler
+re-embedded (32 s), CI uses private HF repo `DNZ1105/bge-m3-legal-v3`
+(v1 kept on HF as fallback). Local check: MAIN hit@5 94%.
+Caveat: ÖSYM has now been used for 4 comparisons; a fresh exam is the
+clean final check.
+
+## 2026-12-02: Baseline: the same LLM with no search ("closed book")
+
+`evals/run_closed_book.py`: same model, same answer format, no maddeler
+given. Public set: cites the expected madde 31/31 (with search: 30/31),
+0 invented madde numbers, 4/4 refusals. **Honest reading:** the public
+questions are about famous maddeler the model knows by heart, so they cannot
+show what search adds. Next: closed book on the 223 ÖSYM questions (less
+famous maddeler) and the faithfulness judge on both (with search:
+83/86 claims supported, 3 partial, 0 unsupported).
