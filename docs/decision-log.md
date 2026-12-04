@@ -402,3 +402,40 @@ only 2 → search misses), only search 11, both wrong 6.
 that the claims match the *current text* (faithfulness, repealed law), and
 that its failures are refusals, not confident wrong answers. Weak spot to
 work on: the ~13 ÖSYM questions where the right madde was not retrieved.
+
+## 2026-12-03: Faithfulness judge on the 223 ÖSYM questions (with search vs closed book)
+
+Same judge (gpt-6.1-terra) as on the public set; refusals have no claims, so
+they are skipped. `run_faithfulness.py` now saves progress and resumes (the
+first run stopped on an OpenAI 429, no credits). `evals/compare_faithfulness.py`
+compares two runs on the questions both answered. Cost $0.93 total.
+
+| ÖSYM, shared 205 questions | With search | Closed book |
+|---|---|---|
+| Claims supported | 290/316 (92%) | 244/300 (81%) |
+| Partial | 24 (8%) | 48 (16%) |
+| Unsupported | 2 (1%) | 8 (3%) |
+| Answers fully supported | 184/205 (90%) | 158/205 (77%) |
+
+Planted wrong-madde errors (with search): 210/210 caught, 202 marked
+unsupported, so the judge is not just saying "supported" to everything.
+(Closed book has no sources to plant from.)
+
+**Bug found and fixed:** closed-book answers sometimes cite a fıkra
+("TCK m. 99/6"); the judge looked up madde "99/6", found nothing and judged
+without the text. Lookup now uses the madde number (chunks are whole
+maddeler). One answer affected; re-judged ($0.003).
+
+**Reading the unsupported claims.** With search (2): both apply the madde to
+the facts of the question (e.g. "the fail stopped because the police came,
+so it was not voluntary", TCK 36); the madde does not say that word for word,
+so these are judge strictness more than errors. Closed book (9): several are
+real mistakes: wrong madde (konfederasyon cited to TMK 96, which is about
+federasyon), a claim that contradicts the text (HMK 341: manevi tazminat
+davalarında istinaf sınırı), a time limit the cited madde does not contain
+(TMK 769), and two citations of CMK 250, which is **repealed** (mülga).
+**Conclusion:** on harder, less famous maddeler the gap is clearer than on the
+public set: search raises fully supported answers from 77% to 90% and cuts
+unsupported claims from 3% to 1%, while finding the right madde stays about
+equal (91% vs 92%). Caveat: the judge is the same model family as the
+answerer; a human check of the review files is still to do.

@@ -95,6 +95,7 @@ def fetch_maddeler(conn, citations: set[str]) -> dict[str, str]:
     out = {}
     for c in citations:
         code, no = c.split(" m. ", 1)
+        no = no.split("/", 1)[0]  # 'TCK m. 99/6' (fıkra) -> madde 99: chunks are whole maddeler
         row = conn.execute(MADDE_SQL, (code, no)).fetchone()
         if row:
             heading, text = row
@@ -163,9 +164,24 @@ def main() -> None:
     provider = OpenAIProvider(judge_model)
     usage = Usage()
 
+    out_dir = path.parent
+    stem = f"faithfulness_{path.stem.removeprefix('answers_')}_judge-{judge_model}"
+    # progress file: one line per judged answer, so a crash (e.g. no API credits)
+    # loses nothing and a re-run skips the answers already judged
+    partial = out_dir / f"{stem}.partial.jsonl"
+    done = {}
+    if partial.exists():
+        done = {d["id"]: d for d in (json.loads(l) for l in open(partial, encoding="utf-8")
+                                     if l.strip())}
+        print(f"Resuming: {len(done)} answers already judged in {partial.name}")
+
     results = []
-    with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+    with psycopg.connect(os.environ["DATABASE_URL"]) as conn, \
+            open(partial, "a", encoding="utf-8") as progress:
         for r in rows:
+            if r["id"] in done:
+                results.append(done[r["id"]])
+                continue
             claims = split_claims(r["answer"])
             verdicts, u = judge(provider, conn, r["question"], claims)
             usage += u
@@ -175,8 +191,11 @@ def main() -> None:
                 pv, u = judge(provider, conn, r["question"], [planted])
                 usage += u
                 planted_verdict = pv[0]
-            results.append({"id": r["id"], "question": r["question"], "verdicts": verdicts,
-                            "planted": planted_verdict})
+            result = {"id": r["id"], "question": r["question"], "verdicts": verdicts,
+                      "planted": planted_verdict}
+            results.append(result)
+            progress.write(json.dumps(result, ensure_ascii=False) + "\n")
+            progress.flush()
             marks = "".join({"supported": "✓", "partial": "~", "unsupported": "✗"}[v["verdict"]]
                             for v in verdicts)
             caught = "-" if not planted_verdict else (
@@ -203,14 +222,13 @@ def main() -> None:
     print(f"Judge cost: ${cost:.4f} ({usage.input_tokens} in / {usage.output_tokens} out), "
           f"{usage.seconds:.0f}s")
 
-    out_dir = path.parent
-    stem = f"faithfulness_{path.stem.removeprefix('answers_')}_judge-{judge_model}"
     (out_dir / f"{stem}.jsonl").write_text(
         "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in results), encoding="utf-8")
     # the default run feeds the human spot-check file; other runs must not overwrite it
     review = ("faithfulness_review.md" if len(sys.argv) == 1 else f"{stem}.review.md")
     write_review(results, out_dir / review)
-    print(f"Saved {(out_dir / stem).relative_to(ROOT)}.jsonl and {review}")
+    partial.unlink()  # finished: the full results file replaces the progress file
+    print(f"Saved {out_dir / stem}.jsonl and {review}")
 
 
 if __name__ == "__main__":
